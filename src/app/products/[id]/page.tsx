@@ -3,6 +3,28 @@ import { products } from "@/data/products";
 import ProductProp, { paramType } from "@/types/types";
 import { notFound } from "next/navigation";
 
+import type { Metadata } from "next";
+
+async function getProduct(id: string) {
+  const extracted_product: ProductProp = products.filter((p) => p.id === id)[0];
+  return extracted_product;
+}
+
+export async function generateMetadata({ params }: paramType): Promise<Metadata> {
+  const { id } = await params;
+  const product = await getProduct(id);
+
+  return {
+    title: product.product_name,
+    description: product.product_description,
+    openGraph: {
+      title: product.product_name,
+      description: product.product_description,
+      images: [product.product_brand],
+    },
+  };
+}
+
 export default function Page({ params }: paramType) {
   return (
     <Suspense fallback={<p className="text-3xl text-black">component is loading...</p>}>
