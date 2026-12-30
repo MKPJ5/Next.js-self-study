@@ -1,5 +1,18 @@
 import Image from "next/image";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Next self-study",
+  description: "An application made with Next.js for learning Next.js library",
+  openGraph: {
+    title: "Next self-study",
+    description: "study Next.js without any trouble.",
+    type: "website",
+    url: "http://localhost:3000/",
+  },
+};
+
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 font-sans dark:bg-black">

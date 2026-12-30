@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import { products } from "@/data/products";
-import CartProp from "@/types/types";
+import ProductProp, { paramType } from "@/types/types";
 import { notFound } from "next/navigation";
 
-export default function Page({ params }: { params: Promise<{ id: string }> }) {
+export default function Page({ params }: paramType) {
   return (
     <Suspense fallback={<p className="text-3xl text-black">component is loading...</p>}>
       <Product params={params} />
@@ -16,8 +16,8 @@ async function Product({ params }: { params: Promise<{ id: string }> }) {
   if (id === "999") {
     notFound();
   }
-  const filteredData: CartProp[] = products.filter((product) => product.id === id);
-  const selectedItem: CartProp = filteredData[0];
+  const filteredData: ProductProp[] = products.filter((product) => product.id === id);
+  const selectedItem: ProductProp = filteredData[0];
 
   if (!selectedItem) {
     return notFound();
