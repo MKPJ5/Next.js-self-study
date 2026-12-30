@@ -26,7 +26,7 @@ function Navbar() {
         </Link>
         <div className="flex justify-between gap-10 pr-2 max-md:hidden">
           <Link
-            prefetch=""
+            prefetch="prefetch"
             className="scale-105 transition-all duration-150 hover:text-blue-600"
             href="/products"
           >
