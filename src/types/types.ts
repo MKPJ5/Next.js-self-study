@@ -1,6 +1,6 @@
 import { LucideIcon } from "lucide-react";
 
-export default interface CartProp {
+export default interface ProductProp {
   id: string;
   product_name: string;
   product_brand: string;
