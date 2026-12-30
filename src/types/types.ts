@@ -8,3 +8,7 @@ export default interface ProductProp {
   Product_icon: LucideIcon;
   product_price: number;
 }
+
+export type paramType = {
+  params: Promise<{ id: string }>;
+};
