@@ -1,4 +1,7 @@
 "use client";
+
+import Link from "next/link";
+
 type size = "sm" | "md" | "lg";
 
 const sizeClasses: Record<size, string> = {
@@ -14,12 +17,12 @@ interface ButtonProps {
 }
 function Button({ size, title, href }: ButtonProps) {
   return (
-    <a
+    <Link
       href={href}
       className={`inline-flex cursor-pointer items-center justify-center rounded-md bg-white font-sans text-black transition-colors duration-100 hover:bg-[#ffc17b] disabled:cursor-not-allowed disabled:opacity-50 ${sizeClasses[size]} `}
     >
       {title}
-    </a>
+    </Link>
   );
 }
 
