@@ -4,9 +4,9 @@ import DancingGradient from "../UI/DancingGradient";
 import { motion } from "motion/react";
 function Cart({ product_name, product_brand, id, Product_icon, product_price }: CartProp) {
   return (
-    <div id={id} className="m-2 rounded-md bg-zinc-700 p-3 font-sans md:min-w-md md:p-5">
+    <div id={id} className="m-2 rounded-lg bg-zinc-700 p-3 font-sans md:min-w-md md:p-5">
       <h2 className="text-lg md:text-3xl">{product_name}</h2>
-      <p className="text-xs font-light text-gray-300">{product_brand}</p>
+      <p className="font-light text-gray-300">{product_brand}</p>
       <div className="relative my-2 flex h-36 w-full items-center justify-center overflow-hidden rounded-sm">
         <DancingGradient className="absolute inset-0" colors={["#F4A261", "#D97706", "#855033"]} />
         <motion.div
