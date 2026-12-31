@@ -14,6 +14,10 @@ export async function generateMetadata({ params }: paramType): Promise<Metadata>
   const { id } = await params;
   const product = await getProduct(id);
 
+  if (!product) {
+    return { title: "Product not found!" };
+  }
+
   return {
     title: product.product_name,
     description: product.product_description,
