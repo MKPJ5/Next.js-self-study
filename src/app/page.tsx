@@ -3,7 +3,10 @@ import Image from "next/image";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Next self-study",
+  title: {
+    default: "Next self-study",
+    template: " %s | Next self-study",
+  },
   description: "An application made with Next.js for learning Next.js library",
   openGraph: {
     title: "Next self-study",
