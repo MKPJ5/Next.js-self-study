@@ -45,8 +45,25 @@ async function Product({ params }: { params: Promise<{ id: string }> }) {
     return notFound();
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: selectedItem.product_name,
+    description: selectedItem.product_description,
+    brand: {
+      "@type": "Brand",
+      name: selectedItem.product_brand,
+    },
+  };
+
   return (
     <div className="flex flex-col items-center">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="max-w-3xl bg-gray-300 p-8 text-black">
         <p>{selectedItem.product_brand}</p>
         <h2>{selectedItem.product_name}</h2>
